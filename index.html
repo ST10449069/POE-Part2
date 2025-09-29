@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAUL Bakery - Artisan French Bakery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">PAUL</a>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="story.html">Our Story</a></li>
+                        <li><a href="pastries.html">Pastries</a></li>
+                        <li><a href="menu.html">Our Menu</a></li>
+                        <li><a href="locations.html">Locations</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Slider -->
+    <section class="hero-slider">
+        <div class="slider-container">
+            <!-- Slide 1 - Baguettes -->
+            <div class="slider-slide active" style="background-image: url('https://images.unsplash.com/photo-1586444248902-2f64eddc13df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YmFndWV0dGV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=1200&q=80');">
+                <div class="slide-content">
+                    <h1>Authentic French Baguettes</h1>
+                    <p>Golden crust with a soft, airy interior - our baguettes are baked fresh throughout the day using traditional techniques.</p>
+                    <a href="menu.html" class="btn">View Bread Selection</a>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Croissants -->
+            <div class="slider-slide" style="background-image: url('assets/custard-croissants.jpg');">
+                <div class="slide-content">
+                    <h1>Buttery French Croissants</h1>
+                    <p>Our croissants are made with pure butter and baked fresh every morning for the perfect flaky texture.</p>
+                    <a href="pastries.html" class="btn">Explore Pastries</a>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Macarons -->
+            <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1558326567-98ae2405596b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFjYXJvbnN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=1200&q=80');">
+                <div class="slide-content">
+                    <h1>Delicate French Macarons</h1>
+                    <p>Experience the perfect balance of crisp shells and creamy fillings in our colorful macaron selection.</p>
+                    <a href="pastries.html" class="btn">Discover Macarons</a>
+                </div>
+            </div>
+            
+            <!-- Slide 4 - Coffee -->
+            <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y29mZmVlfGVufDB8fDB8fHww&auto=format&fit=crop&w=1200&q=80');">
+                <div class="slide-content">
+                    <h1>Perfect Coffee Pairings</h1>
+                    <p>Enjoy our freshly brewed coffee selections that perfectly complement our baked goods.</p>
+                    <a href="menu.html" class="btn">Discover Pairings</a>
+                </div>
+            </div>
+            
+            <!-- Slide 5 - Bakery Interior -->
+            <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmFrZXJ5fGVufDB8fDB8fHww&auto=format&fit=crop&w=1200&q=80');">
+                <div class="slide-content">
+                    <h1>Artisan French Bakery</h1>
+                    <p>Since 1889, we've been crafting the finest pastries, breads, and desserts using traditional methods.</p>
+                    <a href="menu.html" class="btn">View Our Menu</a>
+                </div>
+            </div>
+            
+            <!-- Slide 6 - Pastry Selection -->
+            <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1574085733277-851d9d856a3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHBhc3RyaWVzfGVufDB8fDB8fHww&auto=format&fit=crop&w=1200&q=80');">
+                <div class="slide-content">
+                    <h1>Exquisite Pastry Selection</h1>
+                    <p>From éclairs to tarts, our pastry chefs create edible works of art using the finest ingredients.</p>
+                    <a href="pastries.html" class="btn">Explore Pastries</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slider Navigation -->
+        <div class="slider-nav">
+            <button id="prev-slide"><i class="fas fa-chevron-left"></i></button>
+            <button id="next-slide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        
+        <!-- Slider Indicators -->
+        <div class="slider-controls">
+            <div class="slider-indicator active"></div>
+            <div class="slider-indicator"></div>
+            <div class="slider-indicator"></div>
+            <div class="slider-indicator"></div>
+            <div class="slider-indicator"></div>
+            <div class="slider-indicator"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose PAUL</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1572552635104-daf938e0aa1f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGJyZWFkJTIwYmFrZXJ5fGVufDB8fDB8fHww&auto=format&fit=crop&w=600&q=60');"></div>
+                    <div class="feature-content">
+                        <h3>Traditional Methods</h3>
+                        <p>We use time-honored techniques passed down through generations to create authentic French baked goods.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1612927601601-6638404737ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGluZ3JlZGllbnRzfGVufDB8fDB8fHww&auto=format&fit=crop&w=600&q=60');"></div>
+                    <div class="feature-content">
+                        <h3>Quality Ingredients</h3>
+                        <p>Only the finest, freshest ingredients from local producers and trusted suppliers around the world.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8YmFrZXJ5JTIwc2hvcHxlbnDB8fDB8fHww&auto=format&fit=crop&w=600&q=60');"></div>
+                    <div class="feature-content">
+                        <h3>Artisan Bakers</h3>
+                        <p>Our skilled bakers are passionate about their craft, bringing you exceptional quality in every bite.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Our Specialties</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('assets/croissants.jpg');"></div>
+                    <div class="product-content">
+                        <h3>Croissants</h3>
+                        <p>Buttery, flaky perfection in every bite</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('assets/bagutte.jpg');"></div>
+                    <div class="product-content">
+                        <h3>Baguettes</h3>
+                        <p>Crispy outside, soft inside - just like in Paris</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1558326567-98ae2405596b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFjYXJvbnN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=600&q=60');"></div>
+                    <div class="product-content">
+                        <h3>Macarons</h3>
+                        <p>Delicate, colorful French confections</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1574085733277-851d9d856a3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHBhc3RyaWVzfGVufDB8fDB8fHww&auto=format&fit=crop&w=600&q=60');"></div>
+                    <div class="product-content">
+                        <h3>Éclairs</h3>
+                        <p>Cream-filled pastries with chocolate glaze</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Join Our Newsletter</h2>
+            <p>Subscribe to receive updates on new products, special offers, and events at PAUL Bakery.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PAUL Bakery</h3>
+                    <p>Artisan French bakery crafting delicious pastries, breads, and desserts since 1889.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="story.html">Our Story</a></li>
+                        <li><a href="pastries.html">Pastries</a></li>
+                        <li><a href="menu.html">Our Menu</a></li>
+                        <li><a href="locations.html">Locations</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Store Hours</h3>
+                    <ul>
+                        <li>Monday-Friday: 7:00 AM - 8:00 PM</li>
+                        <li>Saturday: 7:00 AM - 9:00 PM</li>
+                        <li>Sunday: 7:00 AM - 6:00 PM</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Bakery Street, Paris</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@paulbakery.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PAUL Bakery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        menuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Image Slider Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slider-slide');
+            const indicators = document.querySelectorAll('.slider-indicator');
+            const prevBtn = document.getElementById('prev-slide');
+            const nextBtn = document.getElementById('next-slide');
+            let currentSlide = 0;
+            let slideInterval;
+            
+            // Function to show a specific slide
+            function showSlide(index) {
+                // Hide all slides
+                slides.forEach(slide => slide.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+                
+                // Show the selected slide
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                currentSlide = index;
+            }
+            
+            // Function to go to next slide
+            function nextSlide() {
+                let nextIndex = (currentSlide + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+            
+            // Function to go to previous slide
+            function prevSlide() {
+                let prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prevIndex);
+            }
+            
+            // Start automatic sliding
+            function startSlideShow() {
+                slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+            }
+            
+            // Stop automatic sliding
+            function stopSlideShow() {
+                clearInterval(slideInterval);
+            }
+            
+            // Event listeners for navigation buttons
+            nextBtn.addEventListener('click', function() {
+                stopSlideShow();
+                nextSlide();
+                startSlideShow();
+            });
+            
+            prevBtn.addEventListener('click', function() {
+                stopSlideShow();
+                prevSlide();
+                startSlideShow();
+            });
+            
+            // Event listeners for indicators
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', function() {
+                    stopSlideShow();
+                    showSlide(index);
+                    startSlideShow();
+                });
+            });
+            
+            // Pause slideshow when hovering over slider
+            const sliderContainer = document.querySelector('.slider-container');
+            sliderContainer.addEventListener('mouseenter', stopSlideShow);
+            sliderContainer.addEventListener('mouseleave', startSlideShow);
+            
+            // Start the slideshow
+            startSlideShow();
+        });
+    </script>
+</body>
+</html>

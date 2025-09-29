@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastries - PAUL Bakery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Basic CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d4a762;
+            text-decoration: none;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            color: #d4a762;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+        
+        /* Categories */
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            gap: 10px;
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: #d4a762;
+            color: white;
+        }
+        
+        /* Section Title */
+        .section-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d4a762;
+            margin: 10px auto 0;
+        }
+        
+        /* Pastries Grid */
+        .pastries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .pastry-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .pastry-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pastry-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .pastry-content {
+            padding: 20px;
+        }
+        
+        .pastry-badge {
+            display: inline-block;
+            background: #d4a762;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .pastry-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .pastry-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .pastry-price {
+            font-weight: bold;
+            color: #d4a762;
+            font-size: 18px;
+        }
+        
+        /* Special Offers */
+        .special-offers {
+            background: #f8f3e9;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        
+        .offer-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .offer-text {
+            flex: 1;
+        }
+        
+        .offer-text h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .offer-highlight {
+            color: #d4a762;
+        }
+        
+        .offer-text p {
+            margin-bottom: 15px;
+        }
+        
+        .offer-image {
+            flex: 0 0 300px;
+        }
+        
+        .offer-image img {
+            width: 100%;
+            border-radius: 10px;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .btn {
+            background: #d4a762;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #c0954d;
+        }
+        
+        /* Story Content */
+        .story-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .story-image {
+            flex: 0 0 400px;
+        }
+        
+        .story-image img {
+            width: 100%;
+            border-radius: 10px;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .story-text {
+            flex: 1;
+        }
+        
+        .story-text h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .story-text p {
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #d4a762;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #d4a762;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: #444;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: #d4a762;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .offer-content {
+                flex-direction: column;
+            }
+            
+            .offer-image {
+                flex: 0 0 auto;
+                width: 100%;
+            }
+            
+            .story-content {
+                flex-direction: column;
+            }
+            
+            .story-image {
+                flex: 0 0 auto;
+                width: 100%;
+            }
+            
+            .pastries-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">PAUL</a>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="story.html">Our Story</a></li>
+                        <li><a href="pastries.html" class="active">Pastries</a></li>
+                        <li><a href="menu.html">Our Menu</a></li>
+                        <li><a href="locations.html">Locations</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Our Pastries</h1>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="section">
+                <div class="categories">
+                    <button class="category-btn active">All Pastries</button>
+                    <button class="category-btn">Croissants</button>
+                    <button class="category-btn">Tarts</button>
+                    <button class="category-btn">Éclairs</button>
+                    <button class="category-btn">Seasonal</button>
+                </div>
+                
+                <h2 class="section-title">Signature Pastries</h2>
+                <div class="pastries-grid">
+                    <div class="pastry-card">
+                        <div class="pastry-img" style="background-image: url('assets/butter-croissant.jpeg');"></div>
+                        <div class="pastry-content">
+                            <span class="pastry-badge">Bestseller</span>
+                            <h3>Butter Croissant</h3>
+                            <p>Our classic croissant made with pure French butter, layered to perfection.</p>
+                            <p class="pastry-price">R63</p>
+                        </div>
+                    </div>
+                    <div class="pastry-card">
+                        <div class="pastry-img" style="background-image: url('assets/macaroon.jpg');"></div>
+                        <div class="pastry-content">
+                            <span class="pastry-badge">Popular</span>
+                            <h3>Macarons</h3>
+                            <p>Delicate almond meringue cookies with ganache filling in various flavors.</p>
+                            <p class="pastry-price">R45 each</p>
+                        </div>
+                    </div>
+                    <div class="pastry-card">
+                        <div class="pastry-img" style="background-image: url('https://images.unsplash.com/photo-1574085733277-851d9d856a3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHBhc3RyaWVzfGVufDB8fDB8fHww&auto=format&fit=crop&w=600&q=60');"></div>
+                        <div class="pastry-content">
+                            <span class="pastry-badge">Classic</span>
+                            <h3>Éclairs</h3>
+                            <p>Choux pastry filled with vanilla cream and topped with chocolate glaze.</p>
+                            <p class="pastry-price">R77</p>
+                        </div>
+                    </div>
+                    <div class="pastry-card">
+                        <div class="pastry-img" style="background-image: url('assets/Fruit-Tart.jpg');"></div>
+                        <div class="pastry-content">
+                            <span class="pastry-badge">Seasonal</span>
+                            <h3>Fruit Tart</h3>
+                            <p>Shortcrust pastry filled with vanilla custard and topped with fresh fruits.</p>
+                            <p class="pastry-price">R104</p>
+                        </div>
+                    </div>
+                    <div class="pastry-card">
+                        <div class="pastry-img" style="background-image: url('https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHBhc3RyaWVzfGVufDB8fDB8fHww&auto=format&fit=crop&w=600&q=60');"></div>
+                        <div class="pastry-content">
+                            <span class="pastry-badge">Favorite</span>
+                            <h3>Pain au Chocolat</h3>
+                            <p>Flaky pastry wrapped around two bars of dark chocolate.</p>
+                            <p class="pastry-price">R72</p>
+                        </div>
+                    </div>
+                    <div class="pastry-card">
+                        <div class="pastry-img" style="background-image: url('https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fHBhc3RyaWVzfGVufDB8fDB8fHww&auto=format&fit=crop&w=600&q=60');"></div>
+                        <div class="pastry-content">
+                            <span class="pastry-badge">Classic</span>
+                            <h3>Mille-Feuille</h3>
+                            <p>Layers of puff pastry and pastry cream topped with icing.</p>
+                            <p class="pastry-price">R95</p>
+                        </div>
+                    </div>
+                    <div class="pastry-card">
+                        <div class="pastry-img" style="background-image: url('assets/lemon-tart.jpeg');"></div>
+                        <div class="pastry-content">
+                            <span class="pastry-badge">New</span>
+                            <h3>Lemon Tart</h3>
+                            <p>Buttery shortcrust filled with tangy lemon curd and topped with meringue.</p>
+                            <p class="pastry-price">R99</p>
+                        </div>
+                    </div>
+                    <div class="pastry-card">
+                        <div class="pastry-img" style="background-image: url('assets/almond-croissants.jpg');"></div>
+                        <div class="pastry-content">
+                            <span class="pastry-badge">Special</span>
+                            <h3>Almond Croissant</h3>
+                            <p>Buttery croissant filled with almond cream and topped with sliced almonds.</p>
+                            <p class="pastry-price">R81</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <div class="special-offers">
+                    <div class="offer-content">
+                        <div class="offer-text">
+                            <h2>Weekly <span class="offer-highlight">Pastry</span> Special</h2>
+                            <p>This week, enjoy our signature Raspberry Vanilla Éclair with a complimentary coffee of your choice for just R126. The perfect combination of sweet pastry and rich coffee.</p>
+                            <p>Available Monday to Friday until 11am. Limited quantities available.</p>
+                            <a href="menu.html" class="btn" style="margin-top: 20px; display: inline-block;">View Full Menu</a>
+                        </div>
+                        <div class="offer-image">
+                            <img src="https://images.unsplash.com/photo-1574085733277-851d9d856a3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHBhc3RyaWVzfGVufDB8fDB8fHww&auto=format&fit=crop&w=600&q=60" alt="Special Offer">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2 class="section-title">Pastry Classes</h2>
+                <div class="story-content">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHBhc3RyeSUyMGNsYXNzfGVufDB8fDB8fHww&auto=format&fit=crop&w=600&q=60" alt="Pastry Class">
+                    </div>
+                    <div class="story-text">
+                        <h3>Learn from Our Master Pastry Chefs</h3>
+                        <p>Join our weekend pastry classes and learn the art of French patisserie from our expert bakers. Our hands-on classes cover everything from perfect croissants to delicate éclairs.</p>
+                        <p>Classes are limited to 8 participants to ensure personalized attention. All ingredients and equipment provided. Take home everything you bake!</p>
+                        <p><strong>Upcoming Classes:</strong><br>
+                        - Croissant Masterclass: June 15<br>
+                        - French Tart Workshop: June 22<br>
+                        - Macaron Magic: June 29</p>
+                        <a href="contact.html" class="btn" style="margin-top: 20px; display: inline-block;">Book Your Spot</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PAUL Bakery</h3>
+                    <p>Artisan French bakery crafting delicious pastries, breads, and desserts since 1889.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="story.html">Our Story</a></li>
+                        <li><a href="pastries.html">Pastries</a></li>
+                        <li><a href="menu.html">Our Menu</a></li>
+                        <li><a href="locations.html">Locations</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Store Hours</h3>
+                    <ul>
+                        <li>Monday-Friday: 7:00 AM - 8:00 PM</li>
+                        <li>Saturday: 7:00 AM - 9:00 PM</li>
+                        <li>Sunday: 7:00 AM - 6:00 PM</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Bakery Street, Paris</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@paulbakery.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PAUL Bakery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        menuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Category buttons
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
